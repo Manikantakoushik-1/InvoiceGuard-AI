@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+*.sqlite*
+*.db*
+uploads/
+private/
+.pytest_cache/
+.DS_Store
+.env.*
+*.webm
+invoice-review*.json

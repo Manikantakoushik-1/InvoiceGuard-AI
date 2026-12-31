@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InvoiceGuard AI · Review desk</title>
+<link rel="stylesheet" href="/style.css?v=020">
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><span class="mark">✓</span>InvoiceGuard <b>AI</b></div>
+<span class="line"></span><span class="context">Accounts payable</span>
+<button id="record" hidden>Record walkthrough</button><span class="local"><i></i> Local workspace · v0.2.1</span>
+</div></header>
+<main class="wrap">
+<div class="title"><h1>Invoice review</h1>
+<div class="actions">
+<label class="sample">Sample <select id="sample" aria-label="Sample invoice">
+<option value="01">Office supplies</option><option value="02">Same number, other supplier</option><option value="03">Paid duplicate</option><option value="04">Pending duplicate</option><option value="05">Total mismatch</option><option value="06">Missing number</option><option value="07">Scanned invoice</option><option value="08">Skewed scan</option><option value="09">Alternative layout</option><option value="10">Shipping after subtotal</option><option value="11">Unclear service fee</option></select></label>
+<button class="primary" id="upload">↑ &nbsp; Upload PDF</button><input id="file" hidden type="file" accept="application/pdf,.pdf">
+</div></div>
+<div id="subtitle" hidden></div><div id="notice" role="status" hidden></div>
+<div class="grid" id="desk" hidden>
+<section class="left">
+<div class="panel viewer">
+<div class="bar"><span class="filetag">PDF</span><strong id="name"></strong><div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="fit">100%</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<div id="stage"><img id="paper" alt="Original invoice page"></div>
+<div class="caption"><span id="method"></span><button id="textview">View source text</button></div>
+</div>
+</section>
+<section class="right">
+<div id="result" role="status"></div>
+<details id="history" hidden><summary>Resolved in this draft</summary><div id="prior"></div></details>
+<div class="panel fields">
+<div class="heading"><h2>Invoice details</h2><button id="reset">Reset edits</button></div>
+<div id="details"></div>
+<div class="heading"><h2>Line items</h2><button id="add">+ Add row</button></div>
+<div class="rows">
+<div class="row labels"><span>Description</span><span>Qty</span><span>Unit price</span><span>Amount</span></div>
+<div id="rows"></div></div>
+<div id="feeInfo" hidden></div>
+<div class="calc"><span>Items including fees before subtotal</span><strong id="lineSum"></strong></div>
+<div id="totals"></div>
+<div class="calc"><span id="formula">Subtotal + tax</span> <strong id="calc"></strong></div>
+</div>
+<div class="end"><button id="export">Export JSON</button><button id="save" class="primary">Save reference</button></div>
+<p id="help">References stay in the local ledger. No payment is issued.</p>
+</section>
+</div>
+<footer>Single-page PDF · Up to 10 MB · English / USD · Synthetic documents only</footer>
+</main>
+<dialog id="dialog"><h2 id="dt"></h2><pre id="body"></pre><div class="end"><button id="close">Close</button><button class="primary" id="confirm">Confirm save</button></div></dialog>
+<script src="/app.js?v=020"></script>
+</body></html>

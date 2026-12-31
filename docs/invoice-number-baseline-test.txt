@@ -1,0 +1,26 @@
+Invoice-number regression baseline
+Original parser source: app/extract.py from the uploaded InvoiceGuard.zip
+Test class: tests.test_app.TestInvoiceNumberExtraction (20 test methods)
+Command: python -m unittest tests.test_app.TestInvoiceNumberExtraction -v
+
+Baseline result: Ran 20 tests in 0.009s; FAILED (failures=15).
+The original parser failed to recognize the new label variants and contextual invoice-number examples, did not consistently handle conflicts, and could accept PO-shaped values. Six test methods passed because the original parser already rejected unrelated-reference-only examples. The payment-instruction regression also fails on the original parser because it has no header-prefix fallback.
+
+Failing test methods:
+- test_ambiguous_context_candidates_remain_unresolved
+- test_conflicting_explicit_labels_remain_unresolved
+- test_date_line_near_invoice_heading_is_not_treated_as_identifier
+- test_explicit_invoice_number_is_not_confused_by_purchase_order_on_same_line
+- test_explicit_invoice_number_labels
+- test_explicit_invoice_number_labels
+- test_explicit_label_can_have_value_on_next_line
+- test_inv_prefixed_identifier_in_ocr_header_without_heading
+- test_invalid_explicit_invoice_value_does_not_fall_back_to_nearby_reference
+- test_invoice_heading_nearby_identifier_contextual_fallback
+- test_invoice_heading_same_line_contextual_fallback
+- test_invoice_label_does_not_accept_purchase_order_shaped_value
+- test_multiple_values_in_one_explicit_field_remain_unresolved
+- test_payment_instruction_mentioning_invoice_number_does_not_mask_header_id
+- test_unlabelled_identifier_near_invoice_heading
+
+The updated parser passes all 20 invoice-number regression tests. The 23 pre-existing application tests also pass unchanged; the full updated suite contains 43 passing tests.

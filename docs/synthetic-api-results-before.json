@@ -1,0 +1,783 @@
+{
+  "project": "InvoiceGuard AI",
+  "source_archive": "/mnt/data/InvoiceGuard.zip",
+  "dataset": "InvoiceGuard AI synthetic invoice test set v1.0",
+  "environment": {
+    "python": "3.13.5",
+    "pymupdf": "1.26.7",
+    "tesseract": "5.5.0",
+    "test_method": "FastAPI /invoices/inspect endpoint via FastAPI TestClient; isolated SQLite database"
+  },
+  "results": [
+    {
+      "file": "clean_invoice.pdf",
+      "scenario": "clean_invoice",
+      "http_status": 200,
+      "method": "PDF text",
+      "extracted_fields": {
+        "vendor": "",
+        "supplier_id": "",
+        "invoice_number": "",
+        "invoice_date_raw": "NOV 18, 2026JUNIPER VALE DIGITAL, INC.",
+        "due_date_raw": "",
+        "currency": "",
+        "subtotal": "1130.00",
+        "tax": "90.40",
+        "total_printed": "1220.40",
+        "items": [
+          {
+            "description": "Secure archive setup",
+            "quantity": "1",
+            "unit_price": "260.00",
+            "amount": "260.00",
+            "kind": "item"
+          }
+        ]
+      },
+      "notices": [],
+      "review": {
+        "level": "hold",
+        "can_record": false,
+        "calculated_total": "1220.40",
+        "lines_total": "260.00",
+        "additional": "0.00",
+        "checks": [
+          {
+            "level": "review",
+            "key": "supplier_id",
+            "message": "Supplier ID missing or outside the sample directory."
+          },
+          {
+            "level": "review",
+            "key": "vendor",
+            "message": "Verify the supplier name against the directory."
+          },
+          {
+            "level": "review",
+            "key": "invoice_number",
+            "message": "Missing or invalid invoice number. Duplicate check incomplete."
+          },
+          {
+            "level": "review",
+            "key": "currency",
+            "message": "Verify currency. This prototype checks USD invoices only."
+          },
+          {
+            "level": "review",
+            "key": "invoice_date_raw",
+            "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "review",
+            "key": "due_date_raw",
+            "message": "Due date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "hold",
+            "key": "subtotal",
+            "message": "Line amounts add to 260.00. Subtotal is 1130.00."
+          }
+        ]
+      },
+      "field_comparison": [
+        {
+          "field": "supplier_name",
+          "expected": "Juniper Vale Digital, Inc.",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "invoice_number",
+          "expected": "JV-2026-1183",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "invoice_date_raw",
+          "expected": "NOV 18, 2026",
+          "actual": "NOV 18, 2026JUNIPER VALE DIGITAL, INC.",
+          "match": false
+        },
+        {
+          "field": "due_date_raw",
+          "expected": "DEC 18, 2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "currency",
+          "expected": "USD",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "subtotal",
+          "expected": "1130.00",
+          "actual": "1130.00",
+          "match": true
+        },
+        {
+          "field": "tax_amount",
+          "expected": "90.40",
+          "actual": "90.40",
+          "match": true
+        },
+        {
+          "field": "total_amount_as_printed",
+          "expected": "1220.40",
+          "actual": "1220.40",
+          "match": true
+        }
+      ],
+      "line_item_comparison": {
+        "expected_count": 2,
+        "actual_item_rows": 1,
+        "matched_expected_rows": 1,
+        "expected_rows": [
+          {
+            "description": "Data migration support",
+            "matched": false
+          },
+          {
+            "description": "Secure archive setup",
+            "matched": true
+          }
+        ]
+      },
+      "fee_comparison": {
+        "expected_standalone_fee_count": 0,
+        "actual_fee_or_extra_rows": 0,
+        "actual_fee_rows": []
+      },
+      "derived_comparison": {
+        "expected_calculated_total": "1220.40",
+        "actual_calculated_total": "1220.40",
+        "expected_total_matches_calculation": true,
+        "actual_total_mismatch_flag": false
+      },
+      "ocr_confidence_present": false
+    },
+    {
+      "file": "scanned_invoice.pdf",
+      "scenario": "image_only_scanned_invoice",
+      "http_status": 200,
+      "method": "Tesseract OCR",
+      "extracted_fields": {
+        "vendor": "",
+        "supplier_id": "",
+        "invoice_number": "",
+        "invoice_date_raw": "",
+        "due_date_raw": "12/14/2026",
+        "currency": "",
+        "subtotal": "414.00",
+        "tax": "34.16",
+        "total_printed": "",
+        "items": [
+          {
+            "description": "Copy paper, case of 10 reams",
+            "quantity": "12",
+            "unit_price": "18.50",
+            "amount": "222.00",
+            "kind": "item"
+          },
+          {
+            "description": "Laser toner cartridge - black",
+            "quantity": "3",
+            "unit_price": "64.00",
+            "amount": "192.00",
+            "kind": "item"
+          }
+        ]
+      },
+      "notices": [],
+      "review": {
+        "level": "review",
+        "can_record": false,
+        "calculated_total": "448.16",
+        "lines_total": "414.00",
+        "additional": "0.00",
+        "checks": [
+          {
+            "level": "review",
+            "key": "supplier_id",
+            "message": "Supplier ID missing or outside the sample directory."
+          },
+          {
+            "level": "review",
+            "key": "vendor",
+            "message": "Verify the supplier name against the directory."
+          },
+          {
+            "level": "review",
+            "key": "invoice_number",
+            "message": "Missing or invalid invoice number. Duplicate check incomplete."
+          },
+          {
+            "level": "review",
+            "key": "currency",
+            "message": "Verify currency. This prototype checks USD invoices only."
+          },
+          {
+            "level": "review",
+            "key": "invoice_date_raw",
+            "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "review",
+            "key": "due_date_raw",
+            "message": "Due date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "review",
+            "key": "total_printed",
+            "message": "Total is missing or invalid."
+          },
+          {
+            "level": "review",
+            "key": "scan",
+            "message": "Scanned document. Compare all recognized values with the image."
+          }
+        ]
+      },
+      "field_comparison": [
+        {
+          "field": "supplier_name",
+          "expected": "Cedar & Finch Office Supply LLC",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "invoice_number",
+          "expected": "INV-SCAN-2046",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "invoice_date_raw",
+          "expected": "11/14/2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "due_date_raw",
+          "expected": "12/14/2026",
+          "actual": "12/14/2026",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "USD",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "subtotal",
+          "expected": "414.00",
+          "actual": "414.00",
+          "match": true
+        },
+        {
+          "field": "tax_amount",
+          "expected": "34.16",
+          "actual": "34.16",
+          "match": true
+        },
+        {
+          "field": "total_amount_as_printed",
+          "expected": "448.16",
+          "actual": "",
+          "match": false
+        }
+      ],
+      "line_item_comparison": {
+        "expected_count": 2,
+        "actual_item_rows": 2,
+        "matched_expected_rows": 2,
+        "expected_rows": [
+          {
+            "description": "Copy paper, case of 10 reams",
+            "matched": true
+          },
+          {
+            "description": "Laser toner cartridge - black",
+            "matched": true
+          }
+        ]
+      },
+      "fee_comparison": {
+        "expected_standalone_fee_count": 0,
+        "actual_fee_or_extra_rows": 0,
+        "actual_fee_rows": []
+      },
+      "derived_comparison": {
+        "expected_calculated_total": "448.16",
+        "actual_calculated_total": "448.16",
+        "expected_total_matches_calculation": true,
+        "actual_total_mismatch_flag": false
+      },
+      "ocr_confidence_present": false
+    },
+    {
+      "file": "incorrect_total_invoice.pdf",
+      "scenario": "printed_total_arithmetic_mismatch",
+      "http_status": 200,
+      "method": "PDF text",
+      "extracted_fields": {
+        "vendor": "NORTHSTAR HVAC",
+        "supplier_id": "",
+        "invoice_number": "",
+        "invoice_date_raw": "",
+        "due_date_raw": "",
+        "currency": "",
+        "subtotal": "626.00",
+        "tax": "46.95",
+        "total_printed": "762.95",
+        "items": [
+          {
+            "description": "MERV-13 pleated replacement filters",
+            "quantity": "3",
+            "unit_price": "42.00",
+            "amount": "126.00",
+            "kind": "item"
+          }
+        ]
+      },
+      "notices": [],
+      "review": {
+        "level": "hold",
+        "can_record": false,
+        "calculated_total": "672.95",
+        "lines_total": "126.00",
+        "additional": "0.00",
+        "checks": [
+          {
+            "level": "review",
+            "key": "supplier_id",
+            "message": "Supplier ID missing or outside the sample directory."
+          },
+          {
+            "level": "review",
+            "key": "invoice_number",
+            "message": "Missing or invalid invoice number. Duplicate check incomplete."
+          },
+          {
+            "level": "review",
+            "key": "currency",
+            "message": "Verify currency. This prototype checks USD invoices only."
+          },
+          {
+            "level": "review",
+            "key": "invoice_date_raw",
+            "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "review",
+            "key": "due_date_raw",
+            "message": "Due date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "hold",
+            "key": "subtotal",
+            "message": "Line amounts add to 126.00. Subtotal is 626.00."
+          },
+          {
+            "level": "hold",
+            "key": "total_printed",
+            "message": "Total mismatch \u00b7 626.00 + 46.95 = 672.95. Draft total is 762.95."
+          }
+        ]
+      },
+      "field_comparison": [
+        {
+          "field": "supplier_name",
+          "expected": "Northstar HVAC Services Co.",
+          "actual": "NORTHSTAR HVAC",
+          "match": false
+        },
+        {
+          "field": "invoice_number",
+          "expected": "HVAC-8841",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "invoice_date_raw",
+          "expected": "NOVEMBER 02, 2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "due_date_raw",
+          "expected": "DECEMBER 02, 2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "currency",
+          "expected": "USD",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "subtotal",
+          "expected": "626.00",
+          "actual": "626.00",
+          "match": true
+        },
+        {
+          "field": "tax_amount",
+          "expected": "46.95",
+          "actual": "46.95",
+          "match": true
+        },
+        {
+          "field": "total_amount_as_printed",
+          "expected": "762.95",
+          "actual": "762.95",
+          "match": true
+        }
+      ],
+      "line_item_comparison": {
+        "expected_count": 2,
+        "actual_item_rows": 1,
+        "matched_expected_rows": 1,
+        "expected_rows": [
+          {
+            "description": "Commercial HVAC maintenance labor",
+            "matched": false
+          },
+          {
+            "description": "MERV-13 pleated replacement filters",
+            "matched": true
+          }
+        ]
+      },
+      "fee_comparison": {
+        "expected_standalone_fee_count": 0,
+        "actual_fee_or_extra_rows": 0,
+        "actual_fee_rows": []
+      },
+      "derived_comparison": {
+        "expected_calculated_total": "672.95",
+        "actual_calculated_total": "672.95",
+        "expected_total_matches_calculation": false,
+        "actual_total_mismatch_flag": true
+      },
+      "ocr_confidence_present": false
+    },
+    {
+      "file": "standalone_fee_invoice.pdf",
+      "scenario": "standalone_fee_outside_line_items",
+      "http_status": 200,
+      "method": "PDF text",
+      "extracted_fields": {
+        "vendor": "HARBOR POINT",
+        "supplier_id": "",
+        "invoice_number": "",
+        "invoice_date_raw": "",
+        "due_date_raw": "",
+        "currency": "",
+        "subtotal": "",
+        "tax": "40.00",
+        "total_printed": "575.00",
+        "items": [
+          {
+            "description": "Calibrated water-quality sensor",
+            "quantity": "2",
+            "unit_price": "160.00",
+            "amount": "320.00",
+            "kind": "item"
+          },
+          {
+            "description": "Field calibration kit",
+            "quantity": "1",
+            "unit_price": "180.00",
+            "amount": "180.00",
+            "kind": "item"
+          }
+        ]
+      },
+      "notices": [
+        "Check unparsed adjustment against the source: ADDITIONAL CHARGE",
+        "Check unparsed adjustment against the source: Freight and handling - billed as a standalone fee $35.00",
+        "Check unparsed adjustment against the source: Freight / handling fee $35.00"
+      ],
+      "review": {
+        "level": "review",
+        "can_record": false,
+        "calculated_total": null,
+        "lines_total": "500.00",
+        "additional": "0.00",
+        "checks": [
+          {
+            "level": "review",
+            "key": "supplier_id",
+            "message": "Supplier ID missing or outside the sample directory."
+          },
+          {
+            "level": "review",
+            "key": "invoice_number",
+            "message": "Missing or invalid invoice number. Duplicate check incomplete."
+          },
+          {
+            "level": "review",
+            "key": "currency",
+            "message": "Verify currency. This prototype checks USD invoices only."
+          },
+          {
+            "level": "review",
+            "key": "invoice_date_raw",
+            "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "review",
+            "key": "due_date_raw",
+            "message": "Due date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "review",
+            "key": "subtotal",
+            "message": "Subtotal is missing or invalid."
+          },
+          {
+            "level": "review",
+            "key": "items",
+            "message": "Check unparsed adjustment against the source: ADDITIONAL CHARGE"
+          },
+          {
+            "level": "review",
+            "key": "items",
+            "message": "Check unparsed adjustment against the source: Freight and handling - billed as a standalone fee $35.00"
+          },
+          {
+            "level": "review",
+            "key": "items",
+            "message": "Check unparsed adjustment against the source: Freight / handling fee $35.00"
+          }
+        ]
+      },
+      "field_comparison": [
+        {
+          "field": "supplier_name",
+          "expected": "Harbor Point Lab Equipment LLC",
+          "actual": "HARBOR POINT",
+          "match": false
+        },
+        {
+          "field": "invoice_number",
+          "expected": "HPL-3307",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "invoice_date_raw",
+          "expected": "NOV 06, 2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "due_date_raw",
+          "expected": "DUE DEC 06, 2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "currency",
+          "expected": "USD",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "subtotal",
+          "expected": "500.00",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "tax_amount",
+          "expected": "40.00",
+          "actual": "40.00",
+          "match": true
+        },
+        {
+          "field": "total_amount_as_printed",
+          "expected": "575.00",
+          "actual": "575.00",
+          "match": true
+        }
+      ],
+      "line_item_comparison": {
+        "expected_count": 2,
+        "actual_item_rows": 2,
+        "matched_expected_rows": 2,
+        "expected_rows": [
+          {
+            "description": "Calibrated water-quality sensor",
+            "matched": true
+          },
+          {
+            "description": "Field calibration kit",
+            "matched": true
+          }
+        ]
+      },
+      "fee_comparison": {
+        "expected_standalone_fee_count": 1,
+        "actual_fee_or_extra_rows": 0,
+        "actual_fee_rows": []
+      },
+      "derived_comparison": {
+        "expected_calculated_total": "575.00",
+        "actual_calculated_total": null,
+        "expected_total_matches_calculation": true,
+        "actual_total_mismatch_flag": false
+      },
+      "ocr_confidence_present": false
+    },
+    {
+      "file": "ambiguous_date_invoice.pdf",
+      "scenario": "ambiguous_numeric_invoice_date",
+      "http_status": 200,
+      "method": "PDF text",
+      "extracted_fields": {
+        "vendor": "MERIDIAN PARK CATERING CO.",
+        "supplier_id": "",
+        "invoice_number": "",
+        "invoice_date_raw": "",
+        "due_date_raw": "",
+        "currency": "",
+        "subtotal": "550.00",
+        "tax": "39.88",
+        "total_printed": "589.88",
+        "items": [
+          {
+            "description": "Boxed meal package",
+            "quantity": "25",
+            "unit_price": "18.00",
+            "amount": "450.00",
+            "kind": "item"
+          },
+          {
+            "description": "Beverage service",
+            "quantity": "25",
+            "unit_price": "4.00",
+            "amount": "100.00",
+            "kind": "item"
+          }
+        ]
+      },
+      "notices": [],
+      "review": {
+        "level": "review",
+        "can_record": false,
+        "calculated_total": "589.88",
+        "lines_total": "550.00",
+        "additional": "0.00",
+        "checks": [
+          {
+            "level": "review",
+            "key": "supplier_id",
+            "message": "Supplier ID missing or outside the sample directory."
+          },
+          {
+            "level": "review",
+            "key": "invoice_number",
+            "message": "Missing or invalid invoice number. Duplicate check incomplete."
+          },
+          {
+            "level": "review",
+            "key": "currency",
+            "message": "Verify currency. This prototype checks USD invoices only."
+          },
+          {
+            "level": "review",
+            "key": "invoice_date_raw",
+            "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+          },
+          {
+            "level": "review",
+            "key": "due_date_raw",
+            "message": "Due date requires confirmation. Use YYYY-MM-DD."
+          }
+        ]
+      },
+      "field_comparison": [
+        {
+          "field": "supplier_name",
+          "expected": "Meridian Park Catering Co.",
+          "actual": "MERIDIAN PARK CATERING CO.",
+          "match": true
+        },
+        {
+          "field": "invoice_number",
+          "expected": "CATER-0419",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "invoice_date_raw",
+          "expected": "04/05/2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "due_date_raw",
+          "expected": "MAY 20, 2026",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "currency",
+          "expected": "USD",
+          "actual": "",
+          "match": false
+        },
+        {
+          "field": "subtotal",
+          "expected": "550.00",
+          "actual": "550.00",
+          "match": true
+        },
+        {
+          "field": "tax_amount",
+          "expected": "39.88",
+          "actual": "39.88",
+          "match": true
+        },
+        {
+          "field": "total_amount_as_printed",
+          "expected": "589.88",
+          "actual": "589.88",
+          "match": true
+        }
+      ],
+      "line_item_comparison": {
+        "expected_count": 2,
+        "actual_item_rows": 2,
+        "matched_expected_rows": 2,
+        "expected_rows": [
+          {
+            "description": "Boxed meal package",
+            "matched": true
+          },
+          {
+            "description": "Beverage service",
+            "matched": true
+          }
+        ]
+      },
+      "fee_comparison": {
+        "expected_standalone_fee_count": 0,
+        "actual_fee_or_extra_rows": 0,
+        "actual_fee_rows": []
+      },
+      "derived_comparison": {
+        "expected_calculated_total": "589.88",
+        "actual_calculated_total": "589.88",
+        "expected_total_matches_calculation": true,
+        "actual_total_mismatch_flag": false
+      },
+      "ocr_confidence_present": false
+    }
+  ]
+}

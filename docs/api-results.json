@@ -1,0 +1,522 @@
+{
+  "01.pdf": {
+    "fields": {
+      "vendor": "Alder Office Supply",
+      "supplier_id": "S01",
+      "invoice_number": "INV-1043",
+      "invoice_date_raw": "2026-11-17",
+      "due_date_raw": "2026-12-17",
+      "currency": "USD",
+      "subtotal": "100.00",
+      "tax": "8.00",
+      "total_printed": "108.00",
+      "items": [
+        {
+          "description": "Copy paper, case",
+          "quantity": "2",
+          "unit_price": "35.00",
+          "amount": "70.00",
+          "kind": "item"
+        },
+        {
+          "description": "Binder pack",
+          "quantity": "3",
+          "unit_price": "10.00",
+          "amount": "30.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "Alder Office Supply                     INVOICE\n\nSupplier ID S01\n\n\n\nBILL TO                                           Invoice number                   INV-1043\nBrookmere City Council                  Invoice date                     2026-11-17\nAccounts payable                         Due date                        2026-12-17\n\n\n\n\n  Description                                 Qty          Unit price           Amount\n\n\n  Copy paper, case                           2            35.00              70.00\n\n\n  Binder pack                                3            10.00              30.00\n\n\n\n                                                   Subtotal                         100.00\n\n                                          Tax (8%)                            8.00\n\n                                       Total USD               108.00\n\n\n\n\n\nFictional training document. No payment due.                                                       1 / 1",
+    "source_sha256": "c4fd815418d23bd1446a05a83ecc03622a93a16f7a6421752d13dea9b02088a2",
+    "review": {
+      "level": "clear",
+      "checks": [],
+      "calculated": "108.00",
+      "lines_total": "100.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": true
+    }
+  },
+  "02.pdf": {
+    "fields": {
+      "vendor": "Cedar Print Works",
+      "supplier_id": "S02",
+      "invoice_number": "INV-1042",
+      "invoice_date_raw": "2026-11-18",
+      "due_date_raw": "2026-12-18",
+      "currency": "USD",
+      "subtotal": "100.00",
+      "tax": "8.00",
+      "total_printed": "108.00",
+      "items": [
+        {
+          "description": "City map prints",
+          "quantity": "50",
+          "unit_price": "1.50",
+          "amount": "75.00",
+          "kind": "item"
+        },
+        {
+          "description": "Binding",
+          "quantity": "10",
+          "unit_price": "2.50",
+          "amount": "25.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "Cedar Print Works                      INVOICE\n\nSupplier ID S02\n\n\n\nBILL TO                                           Invoice number                   INV-1042\nBrookmere City Council                  Invoice date                     2026-11-18\nAccounts payable                         Due date                        2026-12-18\n\n\n\n\n  Description                                 Qty          Unit price           Amount\n\n\n  City map prints                            50              1.50              75.00\n\n\n  Binding                                  10              2.50              25.00\n\n\n\n                                                   Subtotal                         100.00\n\n                                          Tax (8%)                            8.00\n\n                                       Total USD               108.00\n\n\n\n\n\nFictional training document. No payment due.                                                       1 / 1",
+    "source_sha256": "debd23eac240fb1c2f5c19959a00fc12c3b05e31dbd41d80e52d157d917bb956",
+    "review": {
+      "level": "clear",
+      "checks": [],
+      "calculated": "108.00",
+      "lines_total": "100.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": true
+    }
+  },
+  "03.pdf": {
+    "fields": {
+      "vendor": "Alder Office Supply",
+      "supplier_id": "S01",
+      "invoice_number": "INV-1042",
+      "invoice_date_raw": "2026-11-01",
+      "due_date_raw": "2026-12-01",
+      "currency": "USD",
+      "subtotal": "100.00",
+      "tax": "8.00",
+      "total_printed": "108.00",
+      "items": [
+        {
+          "description": "Copy paper, case",
+          "quantity": "2",
+          "unit_price": "35.00",
+          "amount": "70.00",
+          "kind": "item"
+        },
+        {
+          "description": "Binder pack",
+          "quantity": "3",
+          "unit_price": "10.00",
+          "amount": "30.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "Alder Office Supply                     INVOICE\n\nSupplier ID S01\n\n\n\nBILL TO                                           Invoice number                   INV-1042\nBrookmere City Council                  Invoice date                     2026-11-01\nAccounts payable                         Due date                        2026-12-01\n\n\n\n\n  Description                                 Qty          Unit price           Amount\n\n\n  Copy paper, case                           2            35.00              70.00\n\n\n  Binder pack                                3            10.00              30.00\n\n\n\n                                                   Subtotal                         100.00\n\n                                          Tax (8%)                            8.00\n\n                                       Total USD               108.00\n\n\n\n\n\nFictional training document. No payment due.                                                       1 / 1",
+    "source_sha256": "fe06d27c6791769a0ab4aece81535fd65ea5435d59d3e6882ea2d54f2d7a0c20",
+    "review": {
+      "level": "hold",
+      "checks": [
+        {
+          "level": "hold",
+          "key": "invoice_number",
+          "message": "Possible duplicate \u00b7 S01 / INV-1042 is paid in the local ledger (USD 108.00)."
+        }
+      ],
+      "calculated": "108.00",
+      "lines_total": "100.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": false
+    }
+  },
+  "04.pdf": {
+    "fields": {
+      "vendor": "Elm Civic Lighting",
+      "supplier_id": "S03",
+      "invoice_number": "E-73",
+      "invoice_date_raw": "2026-11-12",
+      "due_date_raw": "2026-12-12",
+      "currency": "USD",
+      "subtotal": "50.00",
+      "tax": "4.00",
+      "total_printed": "54.00",
+      "items": [
+        {
+          "description": "LED lamp",
+          "quantity": "4",
+          "unit_price": "9.00",
+          "amount": "36.00",
+          "kind": "item"
+        },
+        {
+          "description": "Mounting kit",
+          "quantity": "2",
+          "unit_price": "7.00",
+          "amount": "14.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "Elm Civic Lighting                      INVOICE\n\nSupplier ID S03\n\n\n\nBILL TO                                           Invoice number                       E-73\nBrookmere City Council                  Invoice date                     2026-11-12\nAccounts payable                         Due date                        2026-12-12\n\n\n\n\n  Description                                 Qty          Unit price           Amount\n\n\n  LED lamp                                 4              9.00              36.00\n\n\n  Mounting kit                               2              7.00              14.00\n\n\n\n                                                   Subtotal                           50.00\n\n                                          Tax (8%)                            4.00\n\n                                       Total USD                 54.00\n\n\n\n\n\nFictional training document. No payment due.                                                       1 / 1",
+    "source_sha256": "75040ce3cf1d2d2823234c023e8ce4f2445b698dbe36385efe648e8e99574668",
+    "review": {
+      "level": "hold",
+      "checks": [
+        {
+          "level": "hold",
+          "key": "invoice_number",
+          "message": "Possible duplicate \u00b7 S03 / E-73 is pending in the local ledger (USD 54.00)."
+        }
+      ],
+      "calculated": "54.00",
+      "lines_total": "50.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": false
+    }
+  },
+  "05.pdf": {
+    "fields": {
+      "vendor": "Cedar Print Works",
+      "supplier_id": "S02",
+      "invoice_number": "P-204",
+      "invoice_date_raw": "2026-11-21",
+      "due_date_raw": "2026-12-21",
+      "currency": "USD",
+      "subtotal": "100.00",
+      "tax": "8.00",
+      "total_printed": "118.00",
+      "items": [
+        {
+          "description": "City map prints",
+          "quantity": "50",
+          "unit_price": "1.50",
+          "amount": "75.00",
+          "kind": "item"
+        },
+        {
+          "description": "Binding",
+          "quantity": "10",
+          "unit_price": "2.50",
+          "amount": "25.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "Cedar Print Works                      INVOICE\n\nSupplier ID S02\n\n\n\nBILL TO                                           Invoice number                      P-204\nBrookmere City Council                  Invoice date                     2026-11-21\nAccounts payable                         Due date                        2026-12-21\n\n\n\n\n  Description                                 Qty          Unit price           Amount\n\n\n  City map prints                            50              1.50              75.00\n\n\n  Binding                                  10              2.50              25.00\n\n\n\n                                                   Subtotal                         100.00\n\n                                          Tax (8%)                            8.00\n\n                                       Total USD               118.00\n\n\n\n\n\nFictional training document. No payment due.                                                       1 / 1",
+    "source_sha256": "429e8b96437dfd3d436ac592dbe1389875e2be0fbeace0cd05e32bcbceebac7f",
+    "review": {
+      "level": "hold",
+      "checks": [
+        {
+          "level": "hold",
+          "key": "total_printed",
+          "message": "Total mismatch \u00b7 100.00 + 8.00 = 108.00. Draft total is 118.00."
+        }
+      ],
+      "calculated": "108.00",
+      "lines_total": "100.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": false
+    }
+  },
+  "06.pdf": {
+    "fields": {
+      "vendor": "Elm Civic Lighting",
+      "supplier_id": "S03",
+      "invoice_number": "",
+      "invoice_date_raw": "2026-11-22",
+      "due_date_raw": "2026-12-22",
+      "currency": "USD",
+      "subtotal": "50.00",
+      "tax": "4.00",
+      "total_printed": "54.00",
+      "items": [
+        {
+          "description": "LED lamp",
+          "quantity": "4",
+          "unit_price": "9.00",
+          "amount": "36.00",
+          "kind": "item"
+        },
+        {
+          "description": "Mounting kit",
+          "quantity": "2",
+          "unit_price": "7.00",
+          "amount": "14.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "Elm Civic Lighting                      INVOICE\n\nSupplier ID S03\n\n\n\nBILL TO                                           Invoice number\nBrookmere City Council                  Invoice date                     2026-11-22\nAccounts payable                         Due date                        2026-12-22\n\n\n\n\n  Description                                 Qty          Unit price           Amount\n\n\n  LED lamp                                 4              9.00              36.00\n\n\n  Mounting kit                               2              7.00              14.00\n\n\n\n                                                   Subtotal                           50.00\n\n                                          Tax (8%)                            4.00\n\n                                       Total USD                 54.00\n\n\n\n\n\nFictional training document. No payment due.                                                       1 / 1",
+    "source_sha256": "81f13e3f55d337cfe88a13df6d210966fed793df52c4408ed5958ffbaa18bfcb",
+    "review": {
+      "level": "review",
+      "checks": [
+        {
+          "level": "review",
+          "key": "invoice_number",
+          "message": "Missing or invalid invoice number. Duplicate check incomplete."
+        }
+      ],
+      "calculated": "54.00",
+      "lines_total": "50.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": false
+    }
+  },
+  "07.pdf": {
+    "fields": {
+      "vendor": "Alder Office Supply",
+      "supplier_id": "S01",
+      "invoice_number": "INV-1048",
+      "invoice_date_raw": "2026-11-26",
+      "due_date_raw": "2026-12-26",
+      "currency": "USD",
+      "subtotal": "100.00",
+      "tax": "8.00",
+      "total_printed": "108.00",
+      "items": [
+        {
+          "description": "Copy paper, case",
+          "quantity": "2",
+          "unit_price": "35.00",
+          "amount": "70.00",
+          "kind": "item"
+        },
+        {
+          "description": "Binder pack",
+          "quantity": "3",
+          "unit_price": "10.00",
+          "amount": "30.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "Tesseract OCR",
+    "text": "OOOO ee\nAlder Office Supply INVOICE\nSupplier ID S01\nBILL TO Invoice number INV-1048\nBrookmere City Council Invoice date 2026-11-26\nAccounts payable Due date 2026-12-26\nCopy paper, case 2 35.00 70.00\nBinder pack 3 10.00 30.00\nSubtotal 100.00\nTax (8%) 8.00\nTotal USD 108.00\n\nFictional training document. No payment due. ea\n",
+    "source_sha256": "2b6ddc5f5b113627633a6747bb200639c4e7aca8002774c30b7882d21e7829b4",
+    "review": {
+      "level": "review",
+      "checks": [
+        {
+          "level": "review",
+          "key": "scan",
+          "message": "Scanned document. Compare all recognized values with the image."
+        }
+      ],
+      "calculated": "108.00",
+      "lines_total": "100.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": false
+    }
+  },
+  "08.pdf": {
+    "fields": {
+      "vendor": "Elm Civic Lighting",
+      "supplier_id": "S03",
+      "invoice_number": "E-78",
+      "invoice_date_raw": "03/04/2026",
+      "due_date_raw": "04/05/2026",
+      "currency": "USD",
+      "subtotal": "50.00",
+      "tax": "4.00",
+      "total_printed": "54.00",
+      "items": [
+        {
+          "description": "LED lamp",
+          "quantity": "4",
+          "unit_price": "9.00",
+          "amount": "36.00",
+          "kind": "item"
+        },
+        {
+          "description": "Mounting kit",
+          "quantity": "2",
+          "unit_price": "7.00",
+          "amount": "14.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "Tesseract OCR",
+    "text": "Elm Civic Lighting INVOICE\nSupplier ID S03\nBILL TO Invoice number E-78\nBrookmere City Council Invoice date 03/04/2026\nAccounts payable Due date 04/05/2026\nLED lamp 4 9.00 36.00\nMounting kit 2 7.00 14.00\nSubtotal 50.00\nTax (8%) 4.00\nTotal USD 54.00\nFictional training document. No payment due 1/1\n",
+    "source_sha256": "3f45ded2b2a5e2a9f0331848b58a9c907a89ed144b63ebd481b4ec81f723c3d1",
+    "review": {
+      "level": "review",
+      "checks": [
+        {
+          "level": "review",
+          "key": "invoice_date_raw",
+          "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "due_date_raw",
+          "message": "Due date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "scan",
+          "message": "Scanned document. Compare all recognized values with the image."
+        }
+      ],
+      "calculated": "54.00",
+      "lines_total": "50.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": false
+    }
+  },
+  "09.pdf": {
+    "fields": {
+      "vendor": "Cedar Print Works",
+      "supplier_id": "S02",
+      "invoice_number": "C-905",
+      "invoice_date_raw": "2026-12-02",
+      "due_date_raw": "2027-01-02",
+      "currency": "USD",
+      "subtotal": "125.00",
+      "tax": "10.00",
+      "total_printed": "135.00",
+      "items": [
+        {
+          "description": "Map revision",
+          "quantity": "2",
+          "unit_price": "50.00",
+          "amount": "100.00",
+          "kind": "item"
+        },
+        {
+          "description": "Setup fee",
+          "quantity": "1",
+          "unit_price": "25.00",
+          "amount": "25.00",
+          "kind": "fee"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "INVOICE\n\nVendor: Cedar Print Works\nVendor code: S02\n\n\nInvoice # C-905                                           Bill to: Brookmere City Council\n\nIssued: 2026-12-02\nDue: 2027-01-02\n\n\n\n\nService                   Hours       Rate       Amount\n\nMap revision                  2         50.00          100.00\n\nSetup fee: USD 25.00\n\n\n\n                                              Subtotal         125.00\n\n                                          Sales tax         10.00\n\n                               Amount due USD 135.00\n\n\n\n\n\nTraining example only. No payment due.",
+    "source_sha256": "31dd5ad564ba25f4976f3f72d5824391a59796fc14eedd699752d451c85fe4d4",
+    "review": {
+      "level": "clear",
+      "checks": [],
+      "calculated": "135.00",
+      "lines_total": "125.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": true
+    }
+  },
+  "10.pdf": {
+    "fields": {
+      "vendor": "Cedar Print Works",
+      "supplier_id": "S02",
+      "invoice_number": "CD-210",
+      "invoice_date_raw": "2026-11-20",
+      "due_date_raw": "2026-12-20",
+      "currency": "USD",
+      "subtotal": "80.00",
+      "tax": "6.40",
+      "total_printed": "98.90",
+      "items": [
+        {
+          "description": "Council brochures",
+          "quantity": "4",
+          "unit_price": "20.00",
+          "amount": "80.00",
+          "kind": "item"
+        },
+        {
+          "description": "Shipping",
+          "quantity": "1",
+          "unit_price": "12.50",
+          "amount": "12.50",
+          "kind": "extra"
+        }
+      ]
+    },
+    "notices": [],
+    "method": "PDF text",
+    "text": "INVOICE\n\nVendor: Cedar Print Works\n\nSupplier ID: S02\n\n\nInvoice number: CD-210                                  Bill to: Brookmere City Council\n\nInvoice date: 2026-11-20\nDue date: 2026-12-20\n\n\n\nDescription                               Quantity          Unit price          Amount\n\n\nCouncil brochures                     4                20.00               80.00\n\n\n\n\n\n                                             Subtotal                      80.00\n\n                                          Shipping                USD 12.50\n\n                                     Tax                           6.40\n\n                                     Total USD                98.90\n\n\n\n\n\nSynthetic training invoice. No payment due.",
+    "source_sha256": "bb65df0f692412853c56258f13c285e92b22e28f6954b7b8702ca9109f443b87",
+    "review": {
+      "level": "clear",
+      "checks": [],
+      "calculated": "98.90",
+      "lines_total": "80.00",
+      "additional": "12.50",
+      "resolved": [],
+      "edited": false,
+      "can_record": true
+    }
+  },
+  "11.pdf": {
+    "fields": {
+      "vendor": "Cedar Print Works",
+      "supplier_id": "S02",
+      "invoice_number": "CD-211",
+      "invoice_date_raw": "2026-11-20",
+      "due_date_raw": "2026-12-20",
+      "currency": "USD",
+      "subtotal": "80.00",
+      "tax": "6.40",
+      "total_printed": "86.40",
+      "items": [
+        {
+          "description": "Council brochures",
+          "quantity": "4",
+          "unit_price": "20.00",
+          "amount": "80.00",
+          "kind": "item"
+        }
+      ]
+    },
+    "notices": [
+      "Check unparsed adjustment against the source: Service fee: 5%"
+    ],
+    "method": "PDF text",
+    "text": "INVOICE\n\nVendor: Cedar Print Works\n\nSupplier ID: S02\n\n\nInvoice number: CD-211                                  Bill to: Brookmere City Council\n\nInvoice date: 2026-11-20\nDue date: 2026-12-20\n\n\n\nDescription                               Quantity          Unit price          Amount\n\n\nCouncil brochures                     4                20.00               80.00\n\nService fee: 5%\n\n\n\n                                             Subtotal                      80.00\n\n                                     Tax                           6.40\n\n                                     Total USD                86.40\n\n\n\n\n\nSynthetic training invoice. No payment due.",
+    "source_sha256": "635a956de2ad5b03c0a56d040c29790350894d954b62bf8083e3b1a3311a7b7b",
+    "review": {
+      "level": "review",
+      "checks": [
+        {
+          "level": "review",
+          "key": "items",
+          "message": "Check unparsed adjustment against the source: Service fee: 5%"
+        }
+      ],
+      "calculated": "86.40",
+      "lines_total": "80.00",
+      "additional": "0.00",
+      "resolved": [],
+      "edited": false,
+      "can_record": false
+    }
+  }
+}

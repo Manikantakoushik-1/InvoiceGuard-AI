@@ -1,0 +1,58 @@
+Linux · Python 3.12.16 · Tesseract 5.5.0
+python -m unittest discover -s tests -v
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+test_ambiguous_and_repeated_charge_notes (test_app.TestDesk.test_ambiguous_and_repeated_charge_notes) ... ok
+test_ambiguous_percentage_blocks_save (test_app.TestDesk.test_ambiguous_percentage_blocks_save) ... ok
+test_changed_total_and_case (test_app.TestDesk.test_changed_total_and_case) ... ok
+test_corrected_reference_requires_confirmation (test_app.TestDesk.test_corrected_reference_requires_confirmation) ... ok
+test_corrupt_or_empty (test_app.TestDesk.test_corrupt_or_empty) ... ok
+test_critical_fields (test_app.TestDesk.test_critical_fields) ... ok
+test_examples (test_app.TestDesk.test_examples) ... ok
+test_expired_review (test_app.TestDesk.test_expired_review) ... ok
+test_fee_formats (test_app.TestDesk.test_fee_formats) ... ok
+test_frontend_and_health (test_app.TestDesk.test_frontend_and_health) ... ok
+test_ledger_failure (test_app.TestDesk.test_ledger_failure) ... ok
+test_limit (test_app.TestDesk.test_limit) ... ok
+test_multipage_and_password (test_app.TestDesk.test_multipage_and_password) ... ok
+test_multiple_and_tabular_fees (test_app.TestDesk.test_multiple_and_tabular_fees) ... ok
+test_never_infer_fee (test_app.TestDesk.test_never_infer_fee) ... ok
+test_no_stale_transient_hold (test_app.TestDesk.test_no_stale_transient_hold) ... ok
+test_ocr_unavailable (test_app.TestDesk.test_ocr_unavailable) ... ok
+test_original_duplicate_survives_edit (test_app.TestDesk.test_original_duplicate_survives_edit) ... ok
+test_reference_persists (test_app.TestDesk.test_reference_persists) ... ok
+test_resolved_warning_and_reset (test_app.TestDesk.test_resolved_warning_and_reset) ... ok
+test_scan_confirmation_cannot_bypass_review (test_app.TestDesk.test_scan_confirmation_cannot_bypass_review) ... ok
+test_second_layout_with_fee (test_app.TestDesk.test_second_layout_with_fee) ... ok
+test_shipping_after_subtotal (test_app.TestDesk.test_shipping_after_subtotal) ... ok
+test_ambiguous_context_candidates_remain_unresolved (test_app.TestInvoiceNumberExtraction.test_ambiguous_context_candidates_remain_unresolved) ... ok
+test_conflicting_explicit_labels_remain_unresolved (test_app.TestInvoiceNumberExtraction.test_conflicting_explicit_labels_remain_unresolved) ... ok
+test_contextual_customer_reference_and_purchase_order_are_ignored (test_app.TestInvoiceNumberExtraction.test_contextual_customer_reference_and_purchase_order_are_ignored) ... ok
+test_contextual_other_reference_labels_are_not_invoice_numbers (test_app.TestInvoiceNumberExtraction.test_contextual_other_reference_labels_are_not_invoice_numbers) ... ok
+test_contextual_prefixed_purchase_order_is_not_mistaken_for_invoice_number (test_app.TestInvoiceNumberExtraction.test_contextual_prefixed_purchase_order_is_not_mistaken_for_invoice_number) ... ok
+test_contextual_supplier_id_is_not_mistaken_for_invoice_number (test_app.TestInvoiceNumberExtraction.test_contextual_supplier_id_is_not_mistaken_for_invoice_number) ... ok
+test_date_line_near_invoice_heading_is_not_treated_as_identifier (test_app.TestInvoiceNumberExtraction.test_date_line_near_invoice_heading_is_not_treated_as_identifier) ... ok
+test_explicit_invoice_number_is_not_confused_by_purchase_order_on_same_line (test_app.TestInvoiceNumberExtraction.test_explicit_invoice_number_is_not_confused_by_purchase_order_on_same_line) ... ok
+test_explicit_invoice_number_labels (test_app.TestInvoiceNumberExtraction.test_explicit_invoice_number_labels) ... ok
+test_explicit_label_can_have_value_on_next_line (test_app.TestInvoiceNumberExtraction.test_explicit_label_can_have_value_on_next_line) ... ok
+test_inv_prefixed_identifier_in_ocr_header_without_heading (test_app.TestInvoiceNumberExtraction.test_inv_prefixed_identifier_in_ocr_header_without_heading) ... ok
+test_invalid_explicit_invoice_value_does_not_fall_back_to_nearby_reference (test_app.TestInvoiceNumberExtraction.test_invalid_explicit_invoice_value_does_not_fall_back_to_nearby_reference) ... ok
+test_invoice_heading_nearby_identifier_contextual_fallback (test_app.TestInvoiceNumberExtraction.test_invoice_heading_nearby_identifier_contextual_fallback) ... ok
+test_invoice_heading_same_line_contextual_fallback (test_app.TestInvoiceNumberExtraction.test_invoice_heading_same_line_contextual_fallback) ... ok
+test_invoice_label_does_not_accept_purchase_order_shaped_value (test_app.TestInvoiceNumberExtraction.test_invoice_label_does_not_accept_purchase_order_shaped_value) ... ok
+test_multiple_values_in_one_explicit_field_remain_unresolved (test_app.TestInvoiceNumberExtraction.test_multiple_values_in_one_explicit_field_remain_unresolved) ... ok
+test_payment_instruction_mentioning_invoice_number_does_not_mask_header_id (test_app.TestInvoiceNumberExtraction.test_payment_instruction_mentioning_invoice_number_does_not_mask_header_id) ... ok
+test_purchase_order_phone_and_account_references_are_not_invoice_numbers (test_app.TestInvoiceNumberExtraction.test_purchase_order_phone_and_account_references_are_not_invoice_numbers) ... ok
+test_unlabelled_identifier_near_invoice_heading (test_app.TestInvoiceNumberExtraction.test_unlabelled_identifier_near_invoice_heading) ... ok
+test_unrelated_reference_without_invoice_context_is_not_accepted (test_app.TestInvoiceNumberExtraction.test_unrelated_reference_without_invoice_context_is_not_accepted) ... ok
+test_conflicting_numbers_cannot_create_ledger_reference (test_identifier_context.IdentifierContextTests.test_conflicting_numbers_cannot_create_ledger_reference) ... ok
+test_customer_and_address_tokens (test_identifier_context.IdentifierContextTests.test_customer_and_address_tokens) ... ok
+test_distinguish_heading_number_from_later_label (test_identifier_context.IdentifierContextTests.test_distinguish_heading_number_from_later_label) ... ok
+test_heading_with_purchase_order (test_identifier_context.IdentifierContextTests.test_heading_with_purchase_order) ... ok
+test_heading_with_supplier_or_vendor_id (test_identifier_context.IdentifierContextTests.test_heading_with_supplier_or_vendor_id) ... ok
+test_same_line_duplicated_label_is_consistent (test_identifier_context.IdentifierContextTests.test_same_line_duplicated_label_is_consistent) ... ok
+test_same_line_explicit_conflict (test_identifier_context.IdentifierContextTests.test_same_line_explicit_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 7.748s
+
+OK

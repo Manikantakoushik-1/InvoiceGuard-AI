@@ -1,0 +1,78 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#162e38;--sub:#516773;--border:#d8e1e4;--accent:#006e65}
+body{margin:0;background:#f4f7f8;color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,.sample{border:1px solid var(--border);border-radius:8px;background:white;font-size:14px;font-weight:600;padding:9px 14px}
+button:hover{background:#edf4f4}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,select:focus-visible,input:focus{outline:2px solid #10857e;outline-offset:2px}
+button.primary{color:white;background:var(--accent);border-color:var(--accent)}
+button.primary:hover{background:#005c55}
+.wrap{max-width:1460px;margin:auto;padding:0 4.2%}
+header{background:#122f39;color:white}
+.top,.brand,.local,.title,.actions,.bar,.tools,.caption,.heading,.end,.calc{display:flex;align-items:center}
+.top{height:64px;gap:20px}
+.brand{font-weight:700;letter-spacing:-.55px;font-size:21px}
+.mark{display:grid;place-items:center;background:#6ce0c2;color:#143940;width:29px;height:32px;border-radius:7px 7px 14px 14px;margin-right:11px;font-size:20px}
+.brand b{margin-left:5px;color:#83e2ce}
+.line{height:19px;border-left:1px solid #57727d}
+.local,.context{color:#cedde2;font-size:13px}
+.local{margin-left:auto;gap:9px}.local i{border-radius:50%;background:#7aebbd;width:7px;height:7px}
+.title,.caption,.heading,.calc{justify-content:space-between}
+.title{padding:23px 0 20px;gap:12px}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.35px}
+.actions,.end{gap:10px}
+.sample{padding:0 0 0 13px;color:var(--sub);font-weight:400;font-size:13px;display:flex;align-items:center}
+.sample select{padding-left:8px;color:var(--ink);border:0;max-width:218px}
+.grid{display:grid;grid-template-columns: 1fr 1.07fr;align-items:start;gap:22px}
+.left,.right{min-width:0}.left{position:sticky;top:12px}
+.panel{background:white;border-radius:13px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 4px #22495405}
+.bar{padding:11px 17px;gap:10px}.filetag{background:#fdece8;color:#a3341b;font-weight:700;border-radius:4px;font-size:11px;padding:4px 6px}
+#name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{margin-left:auto}.tools button,.caption button,.heading button{background:none;border:0;padding:4px 8px;color:var(--accent);font-size:13px}
+.tools button{font-size:18px;padding:1px 9px;color:var(--ink)}#fit{font-size:13px}
+#stage{background:#dfe7eb;padding:20px;overflow:auto;height:clamp(410px,calc(100vh - 268px),800px);scrollbar-width:thin}
+#paper{display:block;margin:auto;width:100%;box-shadow:0 4px 14px #203d5024}
+.caption{padding:10px 15px;color:var(--sub);font-size:13px}
+#result,#notice{border-radius:12px;padding:15px 18px 15px 50px;margin-bottom:14px;position:relative;font-size:13.5px}
+#notice{background:#e4efef;padding-left:18px}
+#result:before{content:'!';width:23px;height:23px;display:grid;place-items:center;border:1.5px solid;border-radius:50%;position:absolute;left:16px;top:15px;font-weight:bold}
+#result.clear:before{content:'✓'}
+#result strong{display:block;font-size:16px;margin-bottom:3px}
+.clear{background:#e0f4eb;border:1px solid #b4e5d4;color:#105c48}
+.review,.pending{background:#fff4db;border:1px solid #efd7a0;color:#80520c}
+.hold{background:#ffedeb;border:1px solid #f3c3bc;color:#982f24}
+.fields{padding:17px 21px}
+.heading{margin-bottom:12px}.heading button{padding-right:0}
+#details,#totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#details{border-bottom:1px solid #e1e8ea;padding-bottom:18px;margin-bottom:14px}
+#details label:first-child{grid-column:span 2}
+.fields label,.labels{font-size:12.5px;font-weight:600;color:var(--sub)}
+input{display:block;min-width:0;width:100%;padding:8px 9px;font-size:14px;line-height:20px;font-weight:500;color:var(--ink);border-radius:6px;border:1px solid #cedadd;background:#fff;font-variant-numeric:tabular-nums}
+label input{margin-top:4px}
+input.edited{background:#e5f5ff}
+input.warn,#rows.warn input{border-color:#d69642;background:#fffbf1}
+.row{display:grid;grid-template-columns:2fr .63fr 1fr 1fr 22px;gap:7px;margin-bottom:7px}
+.row button{padding:0;background:none;border:none;font-size:18px;color:#6b7f87}
+.rows{overflow:auto}.row{min-width:390px}
+.row input:not(:first-child),.labels span:not(:first-child),#totals input{text-align:right}
+.labels{margin-bottom:5px}
+#totals{margin-top:10px}#totals label:last-child input{font-weight:bold}
+.calc{font-size:13px;color:var(--sub);margin-top:13px}.end{justify-content:flex-end;margin-top:15px}
+#help,footer{text-align:right;font-size:12px;color:var(--sub);margin-top:10px}footer{text-align:center;padding:20px 0}
+dialog{border:none;border-radius:14px;width:min(650px,95%);padding:24px;color:var(--ink)}
+dialog::backdrop{background:#0f2c3c88}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:58vh;overflow:auto;font:14px/1.65 monospace}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.left{position:static}#stage{height:460px}.wrap{max-width:730px}.title{flex-wrap:wrap}.sample select{max-width:170px}}
+@media(max-width:570px){.context,.line{display:none}.brand{font-size:17px}.local{font-size:11px}.top{gap:4px}.fields{padding:16px 12px}#details{grid-template-columns:repeat(2,minmax(0,1fr))}.actions{width:100%;flex-wrap:wrap}.sample{flex:1;min-width:150px}.sample select{width:100%;min-width:0}.primary{padding:9px}#stage{height:365px;padding:12px}.title{padding:12px 0}.wrap{padding:0 3%}input{font-size:13px;padding:7px 6px}.end button{font-size:13px}}
+#record{padding:6px 10px;color:white;background:#254751;border:1px solid #537780}
+#subtitle{background:#153e4a;color:white;font-size:16px;padding:12px 18px;border-radius:8px;margin:0 0 12px}
+@media(max-width:760px){#record{font-size:11px}.top:has(#record:not([hidden])) .local{display:none}}
+#history,#feeInfo{background:#e4eef3;color:#2e5264;border-radius:8px;font-size:13px;padding:10px 14px}
+#history{margin-bottom:14px}
+#history summary{cursor:pointer;font-weight:600}
+#history div,#feeInfo div{overflow-wrap:anywhere}
+#feeInfo{margin-top:6px;padding:7px 10px}
+#prior{padding-top:5px}
+.fields[inert]{background:#f7fafb}
+#result{overflow-wrap:anywhere}

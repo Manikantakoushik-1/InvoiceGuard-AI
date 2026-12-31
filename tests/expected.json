@@ -1,0 +1,210 @@
+{
+  "01.pdf": {
+    "vendor": "Alder Office Supply",
+    "supplier_id": "S01",
+    "invoice_number": "INV-1043",
+    "invoice_date_raw": "2026-11-17",
+    "due_date_raw": "2026-12-17",
+    "items": [
+      {
+        "description": "Copy paper, case",
+        "quantity": 2,
+        "unit_price": "35.00",
+        "amount": "70.00"
+      },
+      {
+        "description": "Binder pack",
+        "quantity": 3,
+        "unit_price": "10.00",
+        "amount": "30.00"
+      }
+    ],
+    "subtotal": "100.00",
+    "tax": "8.00",
+    "total_printed": "108.00",
+    "currency": "USD",
+    "review_hint": "No prior match. Arithmetic agrees."
+  },
+  "02.pdf": {
+    "vendor": "Cedar Print Works",
+    "supplier_id": "S02",
+    "invoice_number": "INV-1042",
+    "invoice_date_raw": "2026-11-18",
+    "due_date_raw": "2026-12-18",
+    "items": [
+      {
+        "description": "City map prints",
+        "quantity": 50,
+        "unit_price": "1.50",
+        "amount": "75.00"
+      },
+      {
+        "description": "Binding",
+        "quantity": 10,
+        "unit_price": "2.50",
+        "amount": "25.00"
+      }
+    ],
+    "subtotal": "100.00",
+    "tax": "8.00",
+    "total_printed": "108.00",
+    "currency": "USD",
+    "review_hint": "Same invoice number as a paid record, different supplier. Do not flag on number alone."
+  },
+  "03.pdf": {
+    "vendor": "Alder Office Supply",
+    "supplier_id": "S01",
+    "invoice_number": "INV-1042",
+    "invoice_date_raw": "2026-11-01",
+    "due_date_raw": "2026-12-01",
+    "items": [
+      {
+        "description": "Copy paper, case",
+        "quantity": 2,
+        "unit_price": "35.00",
+        "amount": "70.00"
+      },
+      {
+        "description": "Binder pack",
+        "quantity": 3,
+        "unit_price": "10.00",
+        "amount": "30.00"
+      }
+    ],
+    "subtotal": "100.00",
+    "tax": "8.00",
+    "total_printed": "108.00",
+    "currency": "USD",
+    "review_hint": "Possible duplicate of a paid record. Hold for investigation."
+  },
+  "04.pdf": {
+    "vendor": "Elm Civic Lighting",
+    "supplier_id": "S03",
+    "invoice_number": "E-73",
+    "invoice_date_raw": "2026-11-12",
+    "due_date_raw": "2026-12-12",
+    "items": [
+      {
+        "description": "LED lamp",
+        "quantity": 4,
+        "unit_price": "9.00",
+        "amount": "36.00"
+      },
+      {
+        "description": "Mounting kit",
+        "quantity": 2,
+        "unit_price": "7.00",
+        "amount": "14.00"
+      }
+    ],
+    "subtotal": "50.00",
+    "tax": "4.00",
+    "total_printed": "54.00",
+    "currency": "USD",
+    "review_hint": "Possible duplicate of a pending record. Hold for investigation."
+  },
+  "05.pdf": {
+    "vendor": "Cedar Print Works",
+    "supplier_id": "S02",
+    "invoice_number": "P-204",
+    "invoice_date_raw": "2026-11-21",
+    "due_date_raw": "2026-12-21",
+    "items": [
+      {
+        "description": "City map prints",
+        "quantity": 50,
+        "unit_price": "1.50",
+        "amount": "75.00"
+      },
+      {
+        "description": "Binding",
+        "quantity": 10,
+        "unit_price": "2.50",
+        "amount": "25.00"
+      }
+    ],
+    "subtotal": "100.00",
+    "tax": "8.00",
+    "total_printed": "118.00",
+    "currency": "USD",
+    "review_hint": "Displayed total exceeds subtotal plus tax by USD 10.00. Preserve it and flag."
+  },
+  "06.pdf": {
+    "vendor": "Elm Civic Lighting",
+    "supplier_id": "S03",
+    "invoice_number": null,
+    "invoice_date_raw": "2026-11-22",
+    "due_date_raw": "2026-12-22",
+    "items": [
+      {
+        "description": "LED lamp",
+        "quantity": 4,
+        "unit_price": "9.00",
+        "amount": "36.00"
+      },
+      {
+        "description": "Mounting kit",
+        "quantity": 2,
+        "unit_price": "7.00",
+        "amount": "14.00"
+      }
+    ],
+    "subtotal": "50.00",
+    "tax": "4.00",
+    "total_printed": "54.00",
+    "currency": "USD",
+    "review_hint": "Invoice number absent. Duplicate check incomplete."
+  },
+  "07.pdf": {
+    "vendor": "Alder Office Supply",
+    "supplier_id": "S01",
+    "invoice_number": "INV-1048",
+    "invoice_date_raw": "2026-11-26",
+    "due_date_raw": "2026-12-26",
+    "items": [
+      {
+        "description": "Copy paper, case",
+        "quantity": 2,
+        "unit_price": "35.00",
+        "amount": "70.00"
+      },
+      {
+        "description": "Binder pack",
+        "quantity": 3,
+        "unit_price": "10.00",
+        "amount": "30.00"
+      }
+    ],
+    "subtotal": "100.00",
+    "tax": "8.00",
+    "total_printed": "108.00",
+    "currency": "USD",
+    "review_hint": "Image only. Check OCR against the source, especially digits."
+  },
+  "08.pdf": {
+    "vendor": "Elm Civic Lighting",
+    "supplier_id": "S03",
+    "invoice_number": "E-78",
+    "invoice_date_raw": "03/04/2026",
+    "due_date_raw": "04/05/2026",
+    "items": [
+      {
+        "description": "LED lamp",
+        "quantity": 4,
+        "unit_price": "9.00",
+        "amount": "36.00"
+      },
+      {
+        "description": "Mounting kit",
+        "quantity": 2,
+        "unit_price": "7.00",
+        "amount": "14.00"
+      }
+    ],
+    "subtotal": "50.00",
+    "tax": "4.00",
+    "total_printed": "54.00",
+    "currency": "USD",
+    "review_hint": "Image only, skewed. Date order unknown. Preserve both strings and ask for confirmation."
+  }
+}

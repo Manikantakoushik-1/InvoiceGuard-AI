@@ -1,0 +1,23 @@
+{
+  "suppliers": {
+    "S01": "Alder Office Supply",
+    "S02": "Cedar Print Works",
+    "S03": "Elm Civic Lighting"
+  },
+  "invoices": [
+    {
+      "supplier_id": "S01",
+      "invoice_number": "INV-1042",
+      "status": "paid",
+      "currency": "USD",
+      "total": "108.00"
+    },
+    {
+      "supplier_id": "S03",
+      "invoice_number": "E-73",
+      "status": "pending",
+      "currency": "USD",
+      "total": "54.00"
+    }
+  ]
+}

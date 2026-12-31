@@ -1,0 +1,337 @@
+{
+  "project": "InvoiceGuard AI updated invoice-number extraction",
+  "environment": {
+    "python": "3.13.5",
+    "pymupdf": "1.26.7",
+    "tesseract": "5.5.0",
+    "test_method": "FastAPI TestClient POST /invoices/inspect; isolated temporary SQLite database"
+  },
+  "dataset": "InvoiceGuard synthetic invoice dataset v1.0",
+  "results": [
+    {
+      "file": "ambiguous_date_invoice.pdf",
+      "scenario": "ambiguous_numeric_invoice_date",
+      "http_status": 200,
+      "method": "PDF text",
+      "invoice_number_expected": "CATER-0419",
+      "invoice_number_actual": "CATER-0419",
+      "invoice_number_match": true,
+      "vendor_actual": "MERIDIAN PARK CATERING CO.",
+      "invoice_date_expected": "04/05/2026",
+      "invoice_date_actual": "",
+      "due_date_expected": "MAY 20, 2026",
+      "due_date_actual": "",
+      "currency_expected": "USD",
+      "currency_actual": "",
+      "subtotal_expected": "550.00",
+      "subtotal_actual": "550.00",
+      "tax_expected": "39.88",
+      "tax_actual": "39.88",
+      "printed_total_expected": "589.88",
+      "printed_total_actual": "589.88",
+      "items_expected": 2,
+      "items_actual": 2,
+      "standalone_fees_expected": 0,
+      "fee_rows_actual": [],
+      "notices": [],
+      "review_level": "review",
+      "can_record": false,
+      "calculated_total": "589.88",
+      "review_checks": [
+        {
+          "level": "review",
+          "key": "supplier_id",
+          "message": "Supplier ID missing or outside the sample directory."
+        },
+        {
+          "level": "review",
+          "key": "currency",
+          "message": "Verify currency. This prototype checks USD invoices only."
+        },
+        {
+          "level": "review",
+          "key": "invoice_date_raw",
+          "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "due_date_raw",
+          "message": "Due date requires confirmation. Use YYYY-MM-DD."
+        }
+      ]
+    },
+    {
+      "file": "clean_invoice.pdf",
+      "scenario": "clean_invoice",
+      "http_status": 200,
+      "method": "PDF text",
+      "invoice_number_expected": "JV-2026-1183",
+      "invoice_number_actual": "JV-2026-1183",
+      "invoice_number_match": true,
+      "vendor_actual": "",
+      "invoice_date_expected": "NOV 18, 2026",
+      "invoice_date_actual": "NOV 18, 2026JUNIPER VALE DIGITAL, INC.",
+      "due_date_expected": "DEC 18, 2026",
+      "due_date_actual": "",
+      "currency_expected": "USD",
+      "currency_actual": "",
+      "subtotal_expected": "1130.00",
+      "subtotal_actual": "1130.00",
+      "tax_expected": "90.40",
+      "tax_actual": "90.40",
+      "printed_total_expected": "1220.40",
+      "printed_total_actual": "1220.40",
+      "items_expected": 2,
+      "items_actual": 1,
+      "standalone_fees_expected": 0,
+      "fee_rows_actual": [],
+      "notices": [],
+      "review_level": "hold",
+      "can_record": false,
+      "calculated_total": "1220.40",
+      "review_checks": [
+        {
+          "level": "review",
+          "key": "supplier_id",
+          "message": "Supplier ID missing or outside the sample directory."
+        },
+        {
+          "level": "review",
+          "key": "vendor",
+          "message": "Verify the supplier name against the directory."
+        },
+        {
+          "level": "review",
+          "key": "currency",
+          "message": "Verify currency. This prototype checks USD invoices only."
+        },
+        {
+          "level": "review",
+          "key": "invoice_date_raw",
+          "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "due_date_raw",
+          "message": "Due date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "hold",
+          "key": "subtotal",
+          "message": "Line amounts add to 260.00. Subtotal is 1130.00."
+        }
+      ]
+    },
+    {
+      "file": "incorrect_total_invoice.pdf",
+      "scenario": "printed_total_arithmetic_mismatch",
+      "http_status": 200,
+      "method": "PDF text",
+      "invoice_number_expected": "HVAC-8841",
+      "invoice_number_actual": "HVAC-8841",
+      "invoice_number_match": true,
+      "vendor_actual": "NORTHSTAR HVAC",
+      "invoice_date_expected": "NOVEMBER 02, 2026",
+      "invoice_date_actual": "",
+      "due_date_expected": "DECEMBER 02, 2026",
+      "due_date_actual": "",
+      "currency_expected": "USD",
+      "currency_actual": "",
+      "subtotal_expected": "626.00",
+      "subtotal_actual": "626.00",
+      "tax_expected": "46.95",
+      "tax_actual": "46.95",
+      "printed_total_expected": "762.95",
+      "printed_total_actual": "762.95",
+      "items_expected": 2,
+      "items_actual": 1,
+      "standalone_fees_expected": 0,
+      "fee_rows_actual": [],
+      "notices": [],
+      "review_level": "hold",
+      "can_record": false,
+      "calculated_total": "672.95",
+      "review_checks": [
+        {
+          "level": "review",
+          "key": "supplier_id",
+          "message": "Supplier ID missing or outside the sample directory."
+        },
+        {
+          "level": "review",
+          "key": "currency",
+          "message": "Verify currency. This prototype checks USD invoices only."
+        },
+        {
+          "level": "review",
+          "key": "invoice_date_raw",
+          "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "due_date_raw",
+          "message": "Due date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "hold",
+          "key": "subtotal",
+          "message": "Line amounts add to 126.00. Subtotal is 626.00."
+        },
+        {
+          "level": "hold",
+          "key": "total_printed",
+          "message": "Total mismatch \u00b7 626.00 + 46.95 = 672.95. Draft total is 762.95."
+        }
+      ]
+    },
+    {
+      "file": "scanned_invoice.pdf",
+      "scenario": "image_only_scanned_invoice",
+      "http_status": 200,
+      "method": "Tesseract OCR",
+      "invoice_number_expected": "INV-SCAN-2046",
+      "invoice_number_actual": "INV-SCAN-2046",
+      "invoice_number_match": true,
+      "vendor_actual": "",
+      "invoice_date_expected": "11/14/2026",
+      "invoice_date_actual": "",
+      "due_date_expected": "12/14/2026",
+      "due_date_actual": "12/14/2026",
+      "currency_expected": "USD",
+      "currency_actual": "",
+      "subtotal_expected": "414.00",
+      "subtotal_actual": "414.00",
+      "tax_expected": "34.16",
+      "tax_actual": "34.16",
+      "printed_total_expected": "448.16",
+      "printed_total_actual": "",
+      "items_expected": 2,
+      "items_actual": 2,
+      "standalone_fees_expected": 0,
+      "fee_rows_actual": [],
+      "notices": [],
+      "review_level": "review",
+      "can_record": false,
+      "calculated_total": "448.16",
+      "review_checks": [
+        {
+          "level": "review",
+          "key": "supplier_id",
+          "message": "Supplier ID missing or outside the sample directory."
+        },
+        {
+          "level": "review",
+          "key": "vendor",
+          "message": "Verify the supplier name against the directory."
+        },
+        {
+          "level": "review",
+          "key": "currency",
+          "message": "Verify currency. This prototype checks USD invoices only."
+        },
+        {
+          "level": "review",
+          "key": "invoice_date_raw",
+          "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "due_date_raw",
+          "message": "Due date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "total_printed",
+          "message": "Total is missing or invalid."
+        },
+        {
+          "level": "review",
+          "key": "scan",
+          "message": "Scanned document. Compare all recognized values with the image."
+        }
+      ]
+    },
+    {
+      "file": "standalone_fee_invoice.pdf",
+      "scenario": "standalone_fee_outside_line_items",
+      "http_status": 200,
+      "method": "PDF text",
+      "invoice_number_expected": "HPL-3307",
+      "invoice_number_actual": "HPL-3307",
+      "invoice_number_match": true,
+      "vendor_actual": "HARBOR POINT",
+      "invoice_date_expected": "NOV 06, 2026",
+      "invoice_date_actual": "",
+      "due_date_expected": "DUE DEC 06, 2026",
+      "due_date_actual": "",
+      "currency_expected": "USD",
+      "currency_actual": "",
+      "subtotal_expected": "500.00",
+      "subtotal_actual": "",
+      "tax_expected": "40.00",
+      "tax_actual": "40.00",
+      "printed_total_expected": "575.00",
+      "printed_total_actual": "575.00",
+      "items_expected": 2,
+      "items_actual": 2,
+      "standalone_fees_expected": 1,
+      "fee_rows_actual": [],
+      "notices": [
+        "Check unparsed adjustment against the source: ADDITIONAL CHARGE",
+        "Check unparsed adjustment against the source: Freight and handling - billed as a standalone fee $35.00",
+        "Check unparsed adjustment against the source: Freight / handling fee $35.00"
+      ],
+      "review_level": "review",
+      "can_record": false,
+      "calculated_total": null,
+      "review_checks": [
+        {
+          "level": "review",
+          "key": "supplier_id",
+          "message": "Supplier ID missing or outside the sample directory."
+        },
+        {
+          "level": "review",
+          "key": "currency",
+          "message": "Verify currency. This prototype checks USD invoices only."
+        },
+        {
+          "level": "review",
+          "key": "invoice_date_raw",
+          "message": "Invoice date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "due_date_raw",
+          "message": "Due date requires confirmation. Use YYYY-MM-DD."
+        },
+        {
+          "level": "review",
+          "key": "subtotal",
+          "message": "Subtotal is missing or invalid."
+        },
+        {
+          "level": "review",
+          "key": "items",
+          "message": "Check unparsed adjustment against the source: ADDITIONAL CHARGE"
+        },
+        {
+          "level": "review",
+          "key": "items",
+          "message": "Check unparsed adjustment against the source: Freight and handling - billed as a standalone fee $35.00"
+        },
+        {
+          "level": "review",
+          "key": "items",
+          "message": "Check unparsed adjustment against the source: Freight / handling fee $35.00"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "invoices_processed": 5,
+    "http_200": 5,
+    "invoice_numbers_matched": 5,
+    "recordable": 0
+  }
+}

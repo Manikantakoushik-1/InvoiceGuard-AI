@@ -1,0 +1,35 @@
+Windows PowerShell, InvoiceGuard AI v0.2.0
+Command: .\test-windows.cmd
+Tesseract v5.5.6.20261219
+Excerpt from the supplied terminal output. Installation output and local paths removed.
+
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+
+test_ambiguous_and_repeated_charge_notes (tests.test_app.TestDesk.test_ambiguous_and_repeated_charge_notes) ... ok
+test_ambiguous_percentage_blocks_save (tests.test_app.TestDesk.test_ambiguous_percentage_blocks_save) ... ok
+test_changed_total_and_case (tests.test_app.TestDesk.test_changed_total_and_case) ... ok
+test_corrected_reference_requires_confirmation (tests.test_app.TestDesk.test_corrected_reference_requires_confirmation) ... ok
+test_corrupt_or_empty (tests.test_app.TestDesk.test_corrupt_or_empty) ... ok
+test_critical_fields (tests.test_app.TestDesk.test_critical_fields) ... ok
+test_examples (tests.test_app.TestDesk.test_examples) ... ok
+test_expired_review (tests.test_app.TestDesk.test_expired_review) ... ok
+test_fee_formats (tests.test_app.TestDesk.test_fee_formats) ... ok
+test_frontend_and_health (tests.test_app.TestDesk.test_frontend_and_health) ... ok
+test_ledger_failure (tests.test_app.TestDesk.test_ledger_failure) ... ok
+test_limit (tests.test_app.TestDesk.test_limit) ... ok
+test_multipage_and_password (tests.test_app.TestDesk.test_multipage_and_password) ... ok
+test_multiple_and_tabular_fees (tests.test_app.TestDesk.test_multiple_and_tabular_fees) ... ok
+test_never_infer_fee (tests.test_app.TestDesk.test_never_infer_fee) ... ok
+test_no_stale_transient_hold (tests.test_app.TestDesk.test_no_stale_transient_hold) ... ok
+test_ocr_unavailable (tests.test_app.TestDesk.test_ocr_unavailable) ... ok
+test_original_duplicate_survives_edit (tests.test_app.TestDesk.test_original_duplicate_survives_edit) ... ok
+test_reference_persists (tests.test_app.TestDesk.test_reference_persists) ... ok
+test_resolved_warning_and_reset (tests.test_app.TestDesk.test_resolved_warning_and_reset) ... ok
+test_scan_confirmation_cannot_bypass_review (tests.test_app.TestDesk.test_scan_confirmation_cannot_bypass_review) ... ok
+test_second_layout_with_fee (tests.test_app.TestDesk.test_second_layout_with_fee) ... ok
+test_shipping_after_subtotal (tests.test_app.TestDesk.test_shipping_after_subtotal) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.180s
+
+OK
